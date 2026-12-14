@@ -40,6 +40,14 @@ Each podcast gets its own folder under `podcasts/`.
   feeds don't touch the audio at all, so they play through unedited (see
   the podcast's own README).
 
+- [`podcasts/kids-table`](podcasts/kids-table) — *The Kids Table D&D*,
+  Seasons 1 & 2 (23 + 20 episodes, complete) and Season 3 (ongoing), plus
+  the three "TKT Presents" mini-campaigns, one feed each,
+  trailer/interviews/one-shots excluded, in correct episode order.
+  ⚠️ **contains ads** — the source audio has real ads in it and these
+  feeds don't touch the audio at all, so they play through unedited (see
+  the podcast's own README).
+
 ## Layout convention
 
 ```

@@ -182,3 +182,29 @@ stinky-dragon:
     2:
       - "podcasts/stinky-dragon/feeds/campaign2-part1.xml"
       - "podcasts/stinky-dragon/feeds/campaign2-part2.xml"
+
+kids-table:
+  title: "The Kids Table D&D"
+  feed_url: "https://feeds.megaphone.fm/kidstable"
+  icon_palette: cool
+  # Megaphone-served; confirmed it sends the x-megaphone-payload-2
+  # ad-break header (pre- and post-roll ads).
+  strip_ads: megaphone-header
+  # Several episodes lack itunes:episode tags or carry the wrong
+  # itunes:season (see podcasts/kids-table/README.md), so numbering comes
+  # from the "S<n>E<nn>" in the title instead. The local feeds are already
+  # filtered to the right season, so the pattern doesn't check the season
+  # digit -- which also absorbs S1E13's "S2 E13" title typo. Only the main
+  # seasons are wired up: the mini-campaigns are itunes:episodeType
+  # "bonus", which this tool skips.
+  title_patterns:
+    1: '.*?\bS\d+\s?E(\d+)\b'
+    2: '.*?\bS\d+\s?E(\d+)\b'
+    3: '.*?\bS\d+\s?E(\d+)\b'
+  local_feed_paths:
+    1:
+      - "podcasts/kids-table/feeds/season1.xml"
+    2:
+      - "podcasts/kids-table/feeds/season2.xml"
+    3:
+      - "podcasts/kids-table/feeds/season3.xml"
