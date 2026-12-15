@@ -795,7 +795,11 @@ def build_card_content(card_index: int, episodes: list[dict], local_tracks_by_ep
     if cover_url:
         metadata["cover"] = {"imageL": cover_url}
     payload = {
-        "title": f"{CARD_TITLE_PREFIX} Card {card_index} (Episodes {first_ep}-{last_ep}){title_suffix}",
+        # Zero-padded so the Yoto app's alphabetical playlist listing sorts
+        # Card 01..Card 29 correctly instead of 1, 10, 11, ..., 2. Existing
+        # cards created before this can be renamed in place with
+        # retitle_cards.py.
+        "title": f"{CARD_TITLE_PREFIX} Card {card_index:02d} (Episodes {first_ep}-{last_ep}){title_suffix}",
         "content": {
             "chapters": chapters,
             "playbackType": "linear",

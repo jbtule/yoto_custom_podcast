@@ -74,6 +74,17 @@ generated feeds preserve each item's original tags/title unchanged —
 only which *episodes are present* was decided at RSS-build time, not how
 to read an episode number back out of one.
 
+## Card titles and sort order
+
+Cards are titled `<Podcast> — S<season> Card NN (Episodes a-b)` with the
+card number zero-padded, because the Yoto app lists playlists
+alphabetically (unpadded, Card 10 sorts before Card 2). Cards created
+before padding was added can be renamed in place with
+`retitle_cards.py` (dry run by default, `--apply` to rename). It's
+title-only: it fetches each card's live content, changes just the title,
+and posts it back under the same cardId, so audio, chapters, icons,
+covers, and any linked physical card are untouched.
+
 ## Why M4A/AAC, not MP3
 
 Local audio is converted to M4A/AAC, not MP3. This isn't a style choice --
